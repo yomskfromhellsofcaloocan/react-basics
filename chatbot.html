@@ -12,18 +12,52 @@
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
     <script type="text/babel">
-        const container = document.querySelector(".js-container");
-        const root = ReactDOM.createRoot(container);
-
-        setInterval(() => {
-        const now = dayjs().format("HH:mm:ss");
-
-        root.render(
-            <div>
-                <p>Current time {now}</p>
-            </div>
+      function App() {
+        return(
+          <>
+            <ChatInput />
+            <ChatMessage 
+              message="Hello" 
+              sender="user" 
+            />
+            <ChatMessage 
+              message="Hello! how can i help your" 
+              sender="robot" 
+            />
+          </>
         );
-        }, 1000);
+      }
+      
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+
+      root.render(<App />);
+
+    
+      function ChatInput(){
+        return(
+          <>
+            <input 
+              placeholder = "Send a message to chatbot" 
+              size = "30" />
+            <button>Send</button>
+          </>
+        );
+      }
+
+      function ChatMessage({message, sender}){
+        return(
+          <div>
+            {sender === 'robot' && (
+              <img src="resources/robot.png" alt="" width="50"/>
+              )}
+            {message}
+            {sender === 'user' && (
+              <img src="resources/user.png" alt="" width="50"/>
+              )}
+          </div>
+        );
+      }
     </script>
   </body>
 </html>
