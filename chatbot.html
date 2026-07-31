@@ -16,14 +16,7 @@
         return(
           <>
             <ChatInput />
-            <ChatMessage 
-              message="Hello" 
-              sender="user" 
-            />
-            <ChatMessage 
-              message="Hello! how can i help your" 
-              sender="robot" 
-            />
+            <ChatMessages />
           </>
         );
       }
@@ -57,6 +50,32 @@
               )}
           </div>
         );
+      }
+
+      function  ChatMessages(){
+        const chatMessages = [{
+          message: 'Hello',
+          sender: 'user',
+          id: 'ID1'
+        }, {
+          message: 'Hello! How can i help you',
+          sender: 'robot',
+          id: 'ID2'
+        }];
+
+        return(
+          <>
+            {chatMessages.map((chatMessage) => {
+              return(
+                <ChatMessage 
+                  message = {chatMessage.message}
+                  sender = {chatMessage.sender}
+                  key = {chatMessage.id}
+                />
+              )
+            })}
+          </>
+        )
       }
     </script>
   </body>
